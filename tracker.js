@@ -109,3 +109,5 @@ class AdvancedTracker {
 
 // Inicia o rastreamento assim que a página carrega
 const tracker = new AdvancedTracker();
+
+
