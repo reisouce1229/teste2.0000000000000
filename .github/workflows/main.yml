@@ -22,7 +22,7 @@ jobs:
 
       - name: Initialize Capacitor
         # O ponto "." indica a raiz, mas vamos especificar a pasta www
-        run: npx cap init "Meu App" com.meu.app --web-dir=www
+        run: npx cap init "Meu App" com.meu.app --web-dir=.
 
       - name: Add Android Platform
         run: |
