@@ -17,17 +17,13 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
 
-      - name: Initialize Capacitor
-        # O ponto "." indica a raiz, mas vamos especificar a pasta www
-        run: npx cap init "Meu App" com.meu.app --web-dir=.
-
-      - name: Add Android Platform
+      - name: Sync and Add Android
+        # Agora ele vai ler o webDir do seu JSON e encontrar seus arquivos
         run: |
-          npx cap add android
           npx cap sync
+          npx cap add android
 
       - name: Generate APK
         run: |
