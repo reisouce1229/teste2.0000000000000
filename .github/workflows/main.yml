@@ -1,0 +1,32 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install web2apk
+        run: npm install -g web2apk
+
+      - name: Generate APK
+        run: |
+          mkdir -p dist
+          cp index.html tracker.js dist/
+          cd dist
+          web2apk --input . --output ../app.apk --title "Meu App" --pkg "com.meu.app"
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: app-apk
+          path: app.apk
