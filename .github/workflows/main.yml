@@ -15,18 +15,22 @@ jobs:
         with:
           node-version: '18'
 
-      - name: Install web2apk
-        run: npm install -g web2apk
+      - name: Install Dependencies
+        run: |
+          npm install -g npm
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "Meu App" com.meu.app --web-dir=.
 
       - name: Generate APK
         run: |
-          mkdir -p dist
-          cp index.html tracker.js dist/
-          cd dist
-          web2apk --input . --output ../app.apk --title "Meu App" --pkg "com.meu.app"
+          npx cap add android
+          npx cap sync
+          cd android
+          ./gradlew assembleDebug
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: app-apk
-          path: app.apk
+          name: app-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
