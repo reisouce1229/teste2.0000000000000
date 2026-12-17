@@ -1,6 +1,5 @@
 {
   "appId": "com.meu.app",
   "appName": "Meu App",
-  "webDir": ".",
-  "bundledWebRuntime": false
+  "webDir": "www"
 }
