@@ -17,15 +17,20 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          npm install -g npm
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "Meu App" com.meu.app --web-dir=.
 
-      - name: Generate APK
+      - name: Initialize Capacitor
+        # O ponto "." indica a raiz, mas vamos especificar a pasta www
+        run: npx cap init "Meu App" com.meu.app --web-dir=www
+
+      - name: Add Android Platform
         run: |
           npx cap add android
           npx cap sync
+
+      - name: Generate APK
+        run: |
           cd android
           ./gradlew assembleDebug
 
