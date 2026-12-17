@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       
-      - name: Set up Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
           node-version: '18'
@@ -20,7 +20,6 @@ jobs:
           npm install @capacitor/core @capacitor/cli @capacitor/android
 
       - name: Sync and Add Android
-        # Agora ele vai ler o webDir do seu JSON e encontrar seus arquivos
         run: |
           npx cap sync
           npx cap add android
